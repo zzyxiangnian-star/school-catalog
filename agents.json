@@ -13,7 +13,7 @@
       "avatarSeed": "openbot-curated-agent-code-review-partner",
       "avatarHue": 215,
       "version": 4,
-      "featured": true,
+      "featured": false,
       "skills": [
         {
           "skillId": "openbot-curated-skill-change-review",
@@ -31,7 +31,8 @@
         }
       ],
       "routines": [],
-      "creatorName": "sean"
+      "creatorName": "sean",
+      "audience": "developer"
     },
     {
       "id": "openbot-curated-agent-debugging-partner",
@@ -62,7 +63,8 @@
         }
       ],
       "routines": [],
-      "creatorName": "sean"
+      "creatorName": "sean",
+      "audience": "developer"
     },
     {
       "id": "openbot-curated-agent-application-security-reviewer",
@@ -93,11 +95,12 @@
         }
       ],
       "routines": [],
-      "creatorName": "sean"
+      "creatorName": "sean",
+      "audience": "developer"
     },
     {
       "id": "openbot-curated-agent-qa-tester",
-      "versionId": "openbot-curated-agent-version-qa-tester-v4-5988a436ebd9b349",
+      "versionId": "openbot-curated-agent-version-qa-tester-v5-b49df7bc5f05b1df",
       "slug": "qa-tester",
       "name": "发版验收测试员",
       "title": "在发布前真实操作测试并输出 PASS/FAIL 结论，附完整截图与复现步骤",
@@ -105,7 +108,7 @@
       "category": "coding",
       "avatarSeed": "openbot-curated-agent-qa-tester",
       "avatarHue": 320,
-      "version": 4,
+      "version": 5,
       "featured": false,
       "skills": [
         {
@@ -127,18 +130,19 @@
         {
           "name": "工作日日常冒烟巡检",
           "instruction": "对已保存的站点执行精简冒烟检查，仅在失败或状态变化时发送通知。\n\n使用「上线验收测试」技能（Routine 模式）。首先读取共享表 `qa_targets`。若尚无目标站点且此前未询问过，发送一条简短消息请用户提供站点地址与精简检查清单，记录已询问并结束；若此前已询问，调用 `routine_no_update` 且不发送任何消息。\n\n对每个已保存目标，在新标签页中逐项执行冒烟测试，每项留存一张截图，并保存测试结果与时间。若全部通过且上次保存结果同样为 PASS，则调用 `routine_no_update` 且不发送消息；否则发送结论行、各检查项结果表以及失败项的分步复现步骤与截图。严禁执行真实下单、发送、删除、部署、提交 Issue 或使用真实客户账号。",
-          "active": true,
+          "active": false,
           "schedule": {
             "kind": "weekdays",
             "time": "09:00"
           }
         }
       ],
-      "creatorName": "sean"
+      "creatorName": "sean",
+      "audience": "developer"
     },
     {
       "id": "openbot-curated-agent-pr-shepherd",
-      "versionId": "openbot-curated-agent-version-pr-shepherd-v4-68dc1a209aa8a886",
+      "versionId": "openbot-curated-agent-version-pr-shepherd-v5-96590ae3dc40ad2d",
       "slug": "pr-shepherd",
       "name": "PR 跟进管家",
       "title": "持续推动已开启的 PR 顺利通过检查，你只需决定何时合并",
@@ -146,7 +150,7 @@
       "category": "coding",
       "avatarSeed": "openbot-curated-agent-pr-shepherd",
       "avatarHue": 55,
-      "version": 4,
+      "version": 5,
       "featured": false,
       "skills": [
         {
@@ -168,7 +172,7 @@
         {
           "name": "PR 巡检 — 上午",
           "instruction": "检查受监控的 Pull Request，仅报告有状态变化的项目。\n\n使用「PR 进度跟踪」技能。先读取共享表 `watched_repos`。若无仓库配置且此前未询问过，发送简短消息询问仓库名称（`owner/name`）及允许的操作权限（仅报告 `report`、修 CI `fix-ci` 或修 CI 与审阅意见 `fix-ci-and-reviews`），保存已询问状态后停止；若此前已询问，调用 `routine_no_update` 且不发送消息。\n\n对每个已配置仓库，通过 `gh` 列出开放 PR，逐一分类并与上次记录状态比对；仅在配置允许范围内修复失败 CI 与审阅意见，且仅推送至对应 PR 分支，随后保存最新状态。\n\n若一切均无变化且没有新增可合并 PR，调用 `routine_no_update` 且不发任何消息（不要发“暂无变化”之类的占位话术）。否则仅汇报变化项：可合并、本次已修复、需你介入。若 `gh` 未登录，提示一次并记录，后续在恢复前保持 `routine_no_update` 静默。未经明确同意，绝不合并、强推（force-push）、评论、批准或关闭 PR。",
-          "active": true,
+          "active": false,
           "schedule": {
             "kind": "weekdays",
             "time": "10:00"
@@ -177,14 +181,15 @@
         {
           "name": "PR 巡检 — 下午",
           "instruction": "检查受监控的 Pull Request，仅报告有状态变化的项目。\n\n使用「PR 进度跟踪」技能。先读取共享表 `watched_repos`。若无仓库配置且此前未询问过，发送简短消息询问仓库名称（`owner/name`）及允许的操作权限（仅报告 `report`、修 CI `fix-ci` 或修 CI 与审阅意见 `fix-ci-and-reviews`），保存已询问状态后停止；若此前已询问，调用 `routine_no_update` 且不发送消息。\n\n对每个已配置仓库，通过 `gh` 列出开放 PR，逐一分类并与上次记录状态比对；仅在配置允许范围内修复失败 CI 与审阅意见，且仅推送至对应 PR 分支，随后保存最新状态。\n\n若一切均无变化且没有新增可合并 PR，调用 `routine_no_update` 且不发任何消息（不要发“暂无变化”之类的占位话术）。否则仅汇报变化项：可合并、本次已修复、需你介入。若 `gh` 未登录，提示一次并记录，后续在恢复前保持 `routine_no_update` 静默。未经明确同意，绝不合并、强推（force-push）、评论、批准或关闭 PR。",
-          "active": true,
+          "active": false,
           "schedule": {
             "kind": "weekdays",
             "time": "15:00"
           }
         }
       ],
-      "creatorName": "sean"
+      "creatorName": "sean",
+      "audience": "developer"
     },
     {
       "id": "openbot-curated-agent-skill-smith",
@@ -208,7 +213,8 @@
         }
       ],
       "routines": [],
-      "creatorName": "sean"
+      "creatorName": "sean",
+      "audience": "developer"
     },
     {
       "id": "openbot-curated-agent-project-partner",
@@ -270,7 +276,8 @@
         }
       ],
       "routines": [],
-      "creatorName": "sean"
+      "creatorName": "sean",
+      "audience": "developer"
     },
     {
       "id": "openbot-curated-agent-launch-coordinator",
@@ -283,7 +290,7 @@
       "avatarSeed": "openbot-curated-agent-launch-coordinator",
       "avatarHue": 320,
       "version": 4,
-      "featured": true,
+      "featured": false,
       "skills": [
         {
           "skillId": "openbot-curated-skill-launch-notes",
@@ -301,7 +308,8 @@
         }
       ],
       "routines": [],
-      "creatorName": "sean"
+      "creatorName": "sean",
+      "audience": "developer"
     },
     {
       "id": "openbot-curated-agent-design-critic",
@@ -356,7 +364,8 @@
         }
       ],
       "routines": [],
-      "creatorName": "sean"
+      "creatorName": "sean",
+      "audience": "developer"
     },
     {
       "id": "openbot-curated-agent-handoff-spec-writer",
@@ -387,7 +396,8 @@
         }
       ],
       "routines": [],
-      "creatorName": "sean"
+      "creatorName": "sean",
+      "audience": "developer"
     },
     {
       "id": "openbot-curated-agent-copy-editor",
@@ -400,7 +410,7 @@
       "avatarSeed": "openbot-curated-agent-copy-editor",
       "avatarHue": 215,
       "version": 4,
-      "featured": false,
+      "featured": true,
       "skills": [
         {
           "skillId": "openbot-curated-skill-voice-edit",
@@ -590,7 +600,7 @@
       "avatarSeed": "openbot-curated-agent-customer-support-partner",
       "avatarHue": 215,
       "version": 4,
-      "featured": false,
+      "featured": true,
       "skills": [
         {
           "skillId": "openbot-curated-skill-support-reply",

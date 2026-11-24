@@ -11,7 +11,7 @@
       "creatorName": "Upstash",
       "repository": "https://github.com/upstash/context7",
       "stars": 64825,
-      "featured": true,
+      "featured": false,
       "version": "1.0.0",
       "apps": [
         {
@@ -35,7 +35,7 @@
       "creatorName": "Chrome",
       "repository": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
       "stars": 56482,
-      "featured": true,
+      "featured": false,
       "version": "1.0.0",
       "apps": [
         {
@@ -52,7 +52,8 @@
             ]
           }
         }
-      ]
+      ],
+      "audience": "developer"
     },
     {
       "slug": "playwright",
@@ -63,7 +64,7 @@
       "creatorName": "Microsoft",
       "repository": "https://github.com/microsoft/playwright-mcp",
       "stars": 39657,
-      "featured": true,
+      "featured": false,
       "version": "1.0.0",
       "apps": [
         {
@@ -119,7 +120,7 @@
       "creatorName": "GitHub",
       "repository": "https://github.com/github/github-mcp-server",
       "stars": 34472,
-      "featured": true,
+      "featured": false,
       "version": "1.0.0",
       "apps": [
         {
@@ -150,7 +151,9 @@
             ]
           }
         }
-      ]
+      ],
+      "audience": "developer",
+      "network": "global"
     },
     {
       "slug": "context-mode",
@@ -161,7 +164,7 @@
       "creatorName": "mksglu",
       "repository": "https://github.com/mksglu/context-mode",
       "stars": 34113,
-      "featured": true,
+      "featured": false,
       "version": "1.0.0",
       "apps": [
         {
@@ -179,7 +182,8 @@
             ]
           }
         }
-      ]
+      ],
+      "audience": "developer"
     },
     {
       "slug": "serena",
@@ -190,7 +194,7 @@
       "creatorName": "Oraios AI",
       "repository": "https://github.com/oraios/serena",
       "stars": 31388,
-      "featured": true,
+      "featured": false,
       "version": "1.0.0",
       "apps": [
         {
@@ -209,7 +213,8 @@
             ]
           }
         }
-      ]
+      ],
+      "audience": "developer"
     },
     {
       "slug": "n8n-mcp",
@@ -220,7 +225,7 @@
       "creatorName": "czlonkowski",
       "repository": "https://github.com/czlonkowski/n8n-mcp",
       "stars": 23256,
-      "featured": true,
+      "featured": false,
       "version": "1.0.0",
       "apps": [
         {
@@ -268,7 +273,8 @@
             ]
           }
         }
-      ]
+      ],
+      "network": "global"
     },
     {
       "slug": "figma-context",
@@ -279,7 +285,7 @@
       "creatorName": "GLips",
       "repository": "https://github.com/GLips/Figma-Context-MCP",
       "stars": 16210,
-      "featured": true,
+      "featured": false,
       "version": "1.0.0",
       "apps": [
         {
@@ -314,7 +320,8 @@
             ]
           }
         }
-      ]
+      ],
+      "network": "global"
     },
     {
       "slug": "omniget",
@@ -351,35 +358,6 @@
                   }
                 ]
               }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "slug": "mcp-chrome",
-      "name": "Chrome MCP",
-      "tagline": "基于扩展的日常 Chrome 浏览器控制",
-      "description": "直接复用用户当前已登录状态的 Chrome 浏览器，支持标签页管理、页面自动化、内容提取与语义搜索。",
-      "category": "automation",
-      "creatorName": "hangwin",
-      "repository": "https://github.com/hangwin/mcp-chrome",
-      "stars": 12545,
-      "featured": false,
-      "version": "1.0.0",
-      "apps": [
-        {
-          "id": "app-mcp-chrome-mcp",
-          "name": "Chrome MCP",
-          "description": "通过 npx 启动 mcp-chrome-bridge 的 stdio 桥接服务。",
-          "server": {
-            "name": "mcp-chrome",
-            "transport": "stdio",
-            "command": "npx",
-            "args": [
-              "-y",
-              "--package=mcp-chrome-bridge",
-              "mcp-chrome-stdio"
             ]
           }
         }
@@ -450,7 +428,7 @@
       "creatorName": "wonderwhy-er",
       "repository": "https://github.com/wonderwhy-er/DesktopCommanderMCP",
       "stars": 10318,
-      "featured": true,
+      "featured": false,
       "version": "1.0.0",
       "apps": [
         {
@@ -494,7 +472,9 @@
             ]
           }
         }
-      ]
+      ],
+      "audience": "developer",
+      "network": "global"
     },
     {
       "slug": "dashboard-icons",
@@ -542,7 +522,8 @@
             "url": "https://gitmcp.io/docs"
           }
         }
-      ]
+      ],
+      "audience": "developer"
     },
     {
       "slug": "firecrawl",
@@ -587,7 +568,8 @@
             ]
           }
         }
-      ]
+      ],
+      "network": "global"
     },
     {
       "slug": "21st",
@@ -618,35 +600,8 @@
             ]
           }
         }
-      ]
-    },
-    {
-      "slug": "playwright-execute",
-      "name": "Playwright Automation",
-      "tagline": "多设备视图与 API 测试自动化",
-      "description": "社区高星 Playwright MCP 实现，支持真实设备视图模拟、网页端到端测试、API 调试与代码生成。",
-      "category": "automation",
-      "creatorName": "ExecuteAutomation",
-      "repository": "https://github.com/executeautomation/mcp-playwright",
-      "stars": 5681,
-      "featured": false,
-      "version": "1.0.0",
-      "apps": [
-        {
-          "id": "app-playwright-execute-mcp",
-          "name": "Playwright Automation",
-          "description": "通过 npx 启动 ExecuteAutomation Playwright MCP。",
-          "server": {
-            "name": "playwright-execute",
-            "transport": "stdio",
-            "command": "npx",
-            "args": [
-              "-y",
-              "@executeautomation/playwright-mcp-server"
-            ]
-          }
-        }
-      ]
+      ],
+      "network": "global"
     },
     {
       "slug": "exa",
@@ -670,7 +625,8 @@
             "url": "https://mcp.exa.ai/mcp"
           }
         }
-      ]
+      ],
+      "network": "global"
     },
     {
       "slug": "notion",
@@ -681,7 +637,7 @@
       "creatorName": "Notion",
       "repository": "https://github.com/makenotion/notion-mcp-server",
       "stars": 4710,
-      "featured": true,
+      "featured": false,
       "version": "1.0.0",
       "apps": [
         {
@@ -701,7 +657,8 @@
             ]
           }
         }
-      ]
+      ],
+      "network": "global"
     },
     {
       "slug": "cloudflare",
@@ -732,7 +689,9 @@
             ]
           }
         }
-      ]
+      ],
+      "audience": "developer",
+      "network": "global"
     },
     {
       "slug": "grafana",
@@ -853,7 +812,8 @@
             ]
           }
         }
-      ]
+      ],
+      "network": "global"
     },
     {
       "slug": "supabase",
@@ -884,7 +844,9 @@
             ]
           }
         }
-      ]
+      ],
+      "audience": "developer",
+      "network": "global"
     },
     {
       "slug": "brightdata",
@@ -915,7 +877,8 @@
             ]
           }
         }
-      ]
+      ],
+      "network": "global"
     },
     {
       "slug": "tavily",
@@ -946,7 +909,8 @@
             ]
           }
         }
-      ]
+      ],
+      "network": "global"
     },
     {
       "slug": "stripe",
@@ -977,7 +941,8 @@
             ]
           }
         }
-      ]
+      ],
+      "network": "global"
     },
     {
       "slug": "slack",
@@ -1019,7 +984,8 @@
             ]
           }
         }
-      ]
+      ],
+      "network": "global"
     },
     {
       "slug": "kubernetes",
@@ -1047,7 +1013,8 @@
             ]
           }
         }
-      ]
+      ],
+      "audience": "developer"
     },
     {
       "slug": "brave-search",
@@ -1092,7 +1059,8 @@
             ]
           }
         }
-      ]
+      ],
+      "network": "global"
     },
     {
       "slug": "terraform",
@@ -1123,7 +1091,9 @@
             ]
           }
         }
-      ]
+      ],
+      "audience": "developer",
+      "network": "global"
     },
     {
       "slug": "mongodb",
@@ -1154,7 +1124,8 @@
             ]
           }
         }
-      ]
+      ],
+      "network": "global"
     },
     {
       "slug": "sentry",
@@ -1185,7 +1156,9 @@
             ]
           }
         }
-      ]
+      ],
+      "audience": "developer",
+      "network": "global"
     },
     {
       "slug": "clickhouse",
@@ -1216,7 +1189,8 @@
             ]
           }
         }
-      ]
+      ],
+      "network": "global"
     },
     {
       "slug": "obsidian",
@@ -1292,7 +1266,9 @@
             ]
           }
         }
-      ]
+      ],
+      "audience": "developer",
+      "network": "global"
     },
     {
       "slug": "redis",
@@ -1365,7 +1341,8 @@
             ]
           }
         }
-      ]
+      ],
+      "network": "global"
     },
     {
       "slug": "e2b",
@@ -1409,7 +1386,9 @@
             ]
           }
         }
-      ]
+      ],
+      "audience": "developer",
+      "network": "global"
     },
     {
       "slug": "filesystem",
@@ -1435,62 +1414,6 @@
               "-y",
               "@modelcontextprotocol/server-filesystem",
               "."
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "slug": "memory",
-      "name": "Memory",
-      "tagline": "知识图谱跨会话长期记忆",
-      "description": "MCP 官方记忆服务，基于本地 JSONL 知识图谱持久化实体、关系与观察记录，实现跨会话记忆。",
-      "category": "productivity",
-      "creatorName": "Model Context Protocol",
-      "repository": "https://github.com/modelcontextprotocol/servers",
-      "stars": 92004,
-      "featured": false,
-      "version": "1.0.0",
-      "apps": [
-        {
-          "id": "app-memory-mcp",
-          "name": "Memory",
-          "description": "通过 npx 启动本地知识图谱持久化记忆 MCP。",
-          "server": {
-            "name": "memory",
-            "transport": "stdio",
-            "command": "npx",
-            "args": [
-              "-y",
-              "@modelcontextprotocol/server-memory"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "slug": "sequential-thinking",
-      "name": "Sequential Thinking",
-      "tagline": "结构化分步推理与假设回溯",
-      "description": "MCP 官方推理增强工具，辅助智能体在复杂问题中显式拆解思维步骤、修订假设并验证结论。",
-      "category": "research",
-      "creatorName": "Model Context Protocol",
-      "repository": "https://github.com/modelcontextprotocol/servers",
-      "stars": 92004,
-      "featured": false,
-      "version": "1.0.0",
-      "apps": [
-        {
-          "id": "app-sequential-thinking-mcp",
-          "name": "Sequential Thinking",
-          "description": "通过 npx 启动结构化分步思考 MCP。",
-          "server": {
-            "name": "sequential-thinking",
-            "transport": "stdio",
-            "command": "npx",
-            "args": [
-              "-y",
-              "@modelcontextprotocol/server-sequential-thinking"
             ]
           }
         }
@@ -1548,62 +1471,8 @@
             ]
           }
         }
-      ]
-    },
-    {
-      "slug": "time",
-      "name": "Time",
-      "tagline": "当前时间查询与时区换算",
-      "description": "MCP 官方时间服务，提供准确的本地与 IANA 时区时间查询及跨时区时间转换能力。",
-      "category": "productivity",
-      "creatorName": "Model Context Protocol",
-      "repository": "https://github.com/modelcontextprotocol/servers",
-      "stars": 92004,
-      "featured": false,
-      "version": "1.0.0",
-      "apps": [
-        {
-          "id": "app-time-mcp",
-          "name": "Time",
-          "description": "通过 uvx 运行官方时间与时区 MCP。",
-          "server": {
-            "name": "time",
-            "transport": "stdio",
-            "command": "uvx",
-            "args": [
-              "mcp-server-time"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "slug": "everything",
-      "name": "MCP Everything",
-      "tagline": "MCP 协议全特性测试参考服务",
-      "description": "MCP 官方参考测试服务器，完整演示 Prompts、Resources、Tools、采样与进度通知等协议特性。",
-      "category": "other",
-      "creatorName": "Model Context Protocol",
-      "repository": "https://github.com/modelcontextprotocol/servers",
-      "stars": 92004,
-      "featured": false,
-      "version": "1.0.0",
-      "apps": [
-        {
-          "id": "app-everything-mcp",
-          "name": "MCP Everything",
-          "description": "通过 npx 运行官方 MCP 协议全特性测试服务。",
-          "server": {
-            "name": "everything",
-            "transport": "stdio",
-            "command": "npx",
-            "args": [
-              "-y",
-              "@modelcontextprotocol/server-everything"
-            ]
-          }
-        }
-      ]
+      ],
+      "audience": "developer"
     },
     {
       "slug": "linear",
@@ -1633,7 +1502,9 @@
             ]
           }
         }
-      ]
+      ],
+      "audience": "developer",
+      "network": "global"
     },
     {
       "slug": "vercel",
@@ -1663,7 +1534,9 @@
             ]
           }
         }
-      ]
+      ],
+      "audience": "developer",
+      "network": "global"
     },
     {
       "slug": "prisma",
@@ -1693,7 +1566,9 @@
             ]
           }
         }
-      ]
+      ],
+      "audience": "developer",
+      "network": "global"
     },
     {
       "slug": "atlassian",
@@ -1723,7 +1598,8 @@
             ]
           }
         }
-      ]
+      ],
+      "network": "global"
     },
     {
       "slug": "posthog",
@@ -1765,7 +1641,8 @@
             ]
           }
         }
-      ]
+      ],
+      "network": "global"
     },
     {
       "slug": "gitlab",
@@ -1795,7 +1672,9 @@
             ]
           }
         }
-      ]
+      ],
+      "audience": "developer",
+      "network": "global"
     },
     {
       "slug": "netlify",
@@ -1825,7 +1704,9 @@
             ]
           }
         }
-      ]
+      ],
+      "audience": "developer",
+      "network": "global"
     },
     {
       "slug": "railway",
@@ -1855,7 +1736,9 @@
             ]
           }
         }
-      ]
+      ],
+      "audience": "developer",
+      "network": "global"
     },
     {
       "slug": "render",
@@ -1897,7 +1780,9 @@
             ]
           }
         }
-      ]
+      ],
+      "audience": "developer",
+      "network": "global"
     },
     {
       "slug": "huggingface",
@@ -1920,7 +1805,8 @@
             "url": "https://huggingface.co/mcp"
           }
         }
-      ]
+      ],
+      "network": "global"
     },
     {
       "slug": "tencent-docs",
@@ -1992,7 +1878,7 @@
       "websiteUrl": "https://meeting.tencent.com",
       "privacyPolicyUrl": "https://meeting.tencent.com/ai-skill.html",
       "termsUrl": "https://meeting.tencent.com/ai-skill.html",
-      "featured": false,
+      "featured": true,
       "version": "1.0.0",
       "prompts": [
         {

@@ -4,7 +4,7 @@ This catalog (`school-catalog`) incorporates connector definitions, endpoint met
 
 ## Octop
 
-Portions of the Chinese connector definitions in `plugins.json` (including MCP endpoint URLs, header schemas, OAuth discovery parameters, and stdio package specifications) are adapted from [Octop](F:/改造/octop).
+Portions of the Chinese connector definitions in `plugins.json` (including MCP endpoint URLs, header schemas, OAuth discovery parameters, and stdio package specifications) are adapted from [Octop](https://github.com/TencentCloud/Octop).
 
 连接器定义参考自 Octop，MIT License，Copyright (c) 2026 Octop。
 

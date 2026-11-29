@@ -42,6 +42,10 @@ EXPECTED_FEATURED_AGENTS = {
     "project-partner",
     "copy-editor",
     "customer-support-partner",
+    "office-doc-assistant",
+    "cn-social-writer",
+    "contract-reviewer",
+    "skill-reviewer",
 }
 
 EXPECTED_FEATURED_PLUGINS = {
@@ -52,6 +56,9 @@ EXPECTED_FEATURED_PLUGINS = {
     "yuque-mcp",
     "mail-qq",
     "next-ai-draw-io",
+    "dbhub",
+    "repomix",
+    "mcp-for-blender",
 }
 
 FORBIDDEN_LOCAL_PATHS = (

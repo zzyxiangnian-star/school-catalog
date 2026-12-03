@@ -4,11 +4,11 @@ Remote marketplace catalog for **school** (Bots, Skills, Skill Packs, and MCP Pl
 
 ## Summary
 
-- **Skill Catalog Entries (`catalog.json`)**: 198 total
+- **Skill Catalog Entries (`catalog.json`)**: 158 total
   - **Skill Packs**: 39 packs (386 embedded child skills)
-  - **Standalone & Curated Bot Skills**: 159 skills (80 GitHub standalone + 40 Chinese-localized Bot dependency skills by `sean` + 23 Grokbot-matrix specialized Bot skills + 1 official `NVIDIA/SkillEvaluator` skill + 15 China-ready OpenBot workflow skills by `school`)
+  - **Standalone & Curated Bot Skills**: 119 skills (80 GitHub standalone + 23 Grokbot-matrix specialized Bot skills + 1 official `NVIDIA/SkillEvaluator` skill + 15 China-ready workflow skills by `school`)
 - **MCP Plugins (`plugins.json`)**: 82 plugins (including 9 Chinese connectors adapted from Octop, 3 personal mail IMAP/SMTP connectors, 7 Grokbot ecosystem MCPs, and 9 China-ready stdio MCP connectors)
-- **Built-in Bots (`agents.json`)**: 66 Chinese-localized Bot templates (27 by `sean` + 23 Grokbot multi-domain practical sub-Bots `#01–#23` + 16 by `school`, including 1 `Skill 审查员` and 15 China-ready desktop assistant Bots)
+- **Built-in Bots (`agents.json`)**: 39 Chinese-localized Bot templates (23 Grokbot multi-domain practical sub-Bots `#01–#23` + 16 by `school`, including 1 `Skill 审查员` and 15 China-ready desktop assistant Bots)
 
 ## Structure
 

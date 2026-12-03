@@ -29,23 +29,23 @@ EXPECTED_FOR_YOU_12 = [
     "data",
     "doc-coauthoring",
     "skill-creator",
-    "evidence-brief",
-    "meeting-actions",
-    "voice-edit",
-    "support-reply",
-    "project-plan",
-    "competitor-comparison",
+    "cn-office-doc-suite",
+    "cn-social-copywriter",
+    "contract-review-cn",
+    "meeting-and-chat-minutes",
+    "cn-job-coach",
+    "invoice-reimbursement-cn",
 ]
 
 EXPECTED_FEATURED_AGENTS = {
-    "research-analyst",
-    "project-partner",
-    "copy-editor",
-    "customer-support-partner",
     "office-doc-assistant",
     "cn-social-writer",
     "contract-reviewer",
     "skill-reviewer",
+    "meeting-chat-minutes-bot",
+    "resume-job-coach",
+    "thesis-study-assistant",
+    "web-crawler-bot",
 }
 
 EXPECTED_FEATURED_PLUGINS = {
@@ -90,11 +90,22 @@ def main() -> int:
     assert len({a["id"] for a in agents}) == len(agents), "Duplicate agent ids"
     assert len({p["slug"] for p in plugins}) == len(plugins), "Duplicate plugin slugs"
 
+    # Anti-regression: no OpenBot curated / sean agents or skills
+    assert not any(
+        a["id"].startswith("openbot-") or a.get("creatorName") == "sean" for a in agents
+    ), "Disallowed OpenBot/sean agent found in agents.json"
+    assert not any(
+        s["id"].startswith("openbot-") or s.get("creatorName") == "sean" for s in skills
+    ), "Disallowed OpenBot/sean skill found in catalog.json"
+
     # Bundles, icons, and SHA-256
     skill_by_slug = {s["slug"]: s for s in skills}
+    referenced_skill_files: set[str] = set()
     for s in skills:
         bundle_path = ROOT / s["bundle"]
         icon_path = ROOT / s["icon"]
+        referenced_skill_files.add(s["bundle"])
+        referenced_skill_files.add(s["icon"])
         assert bundle_path.exists(), f"Missing bundle: {s['bundle']}"
         assert icon_path.exists(), f"Missing icon: {s['icon']}"
         actual_sha = hashlib.sha256(bundle_path.read_bytes()).hexdigest().lower()
@@ -103,6 +114,16 @@ def main() -> int:
             names = sorted(zf.namelist())
             assert names == sorted(s["files"]), f"File list mismatch for {s['slug']}"
         ET.fromstring(icon_path.read_text(encoding="utf-8"))
+
+    # Anti-regression: no orphaned .zip or .icon.svg files under skills/
+    orphan_skill_files = sorted(
+        f"skills/{p.name}"
+        for p in (ROOT / "skills").iterdir()
+        if p.is_file()
+        and (p.name.endswith(".zip") or p.name.endswith(".icon.svg"))
+        and f"skills/{p.name}" not in referenced_skill_files
+    )
+    assert not orphan_skill_files, f"Orphaned bundle/icon files in skills/: {orphan_skill_files}"
 
     # Agent -> Skill references & routine states
     for a in agents:

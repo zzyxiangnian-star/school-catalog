@@ -454,7 +454,7 @@ def update_readme(repo_root: Path, total: int, packs: int, children: int) -> Non
         r"- \*\*Skill Catalog Entries \(`catalog\.json`\)\*\*: .*?\n  - \*\*Skill Packs\*\*: .*?\n  - \*\*Standalone & Curated Bot Skills\*\*: .*?\n",
         f"- **Skill Catalog Entries (`catalog.json`)**: {total} total\n"
         f"  - **Skill Packs**: {packs} packs ({children} embedded child skills)\n"
-        f"  - **Standalone & Curated Bot Skills**: {standalone} skills ({standalone - 40} GitHub standalone + 40 Chinese-localized Bot dependency skills by `sean`)\n",
+        f"  - **Standalone & Curated Bot Skills**: {standalone} skills\n",
         txt,
         count=1,
     )
